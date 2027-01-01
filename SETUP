@@ -1,6 +1,6 @@
 Download the zip file
 Extract it
-create a folder named "D-MANAGER" in this path "C:\Users\%USERPROFILE%\"
-move the extracted files to "C:\Users\%USERPROFILE%\D-MANAGER\"
+move the extracted folder to this path "C:\Users\%USERPROFILE%\"
+so, it will become "C:\Users\%USERPROFILE%\D-MANAGER\"
 Add the macro to CATIA, and run it.
 Do not rename any files
