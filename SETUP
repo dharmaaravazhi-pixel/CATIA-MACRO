@@ -2,5 +2,5 @@ Download the zip file
 Extract it
 move the extracted folder to this path "C:\Users\%USERPROFILE%\"
 so, it will become "C:\Users\%USERPROFILE%\D-MANAGER\"
-Add the macro to CATIA, and run it.
-Do not rename any files
+Add the macro to CATIA, and run it
+Every files in the zip file is must and Do not rename
