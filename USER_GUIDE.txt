@@ -1,0 +1,113 @@
+================================================================================
+DRAWING AUTOMATION MANAGER (D-MANAGER) - USER GUIDE
+================================================================================
+
+1. OVERVIEW
+--------------------------------------------------------------------------------
+D-Manager is a CATIA V5 Drafting macro that automates:
+- Sheet standard, sheet size, and projection angle setup
+- Dynamic drawing border, tick marks, and zone grid generation (A-Z / AA..., 1-N)
+- Title block and First/Third Angle projection symbol placement
+- Title block parameter syncing across all sheets (including Sheet X of Y)
+- Revision table management (up to 10 revisions)
+- One-click PDF export and session audit logging
+
+
+2. LAUNCHING THE TOOL
+--------------------------------------------------------------------------------
+1. Open a CATDrawing document in CATIA V5 (Drafting workbench).
+   Note: If no document is open or the active document is not a CATDrawing,
+   D-Manager will show a warning and exit.
+2. Run the macro: Drawingmanager -> CATMain.
+3. On startup, D-Manager automatically:
+   - Loads settings from Config.ini (or defaults)
+   - Loads dropdown presets from TB_DATA.ini
+   - Detects the active sheet's size, standard, projection angle, existing
+     TB_* parameters, and existing revision table
+
+
+3. MAIN TAB (DRAWING & TITLE BLOCK AUTOMATION)
+--------------------------------------------------------------------------------
+A. Required Setup Fields (Validated before RUN)
+   - Titleblock Style : TITLEBLOCK_1, TITLEBLOCK_2, or TITLEBLOCK_3
+   - Standard         : ISO, ANSI, ASME, JIS, or CUSTOM
+   - Sheet Format     : Automatically filters based on the selected Standard:
+                          * ISO    -> A0 ISO to A4 ISO
+                          * JIS    -> A0 JIS to A4 JIS
+                          * ANSI / ASME -> A ANSI to F ANSI, LETTER, LEGAL
+                          * CUSTOM -> CUSTOM (uses your sheet's current size)
+   - Projection Angle : First Angle or Third Angle
+
+B. Title Block Fields
+   - Project, Part Name, Assy Name, Part No, Material
+   - Scale (1:1, 1:2, 1:5, 1:10, 2:1, 3:1, 5:1)
+   - Tol Linear, Tol Angular, Drawn By, Unit (MM / INCH), Date
+   - Note: Text inputs are automatically converted to UPPERCASE.
+
+C. Action Buttons (Main Tab)
+   - TODAY  : Inserts today's date (dd/mm/yy) into the Date field.
+   - RUN    : Runs full automation across ALL sheets in the CATDrawing:
+                1. Validates required fields
+                2. Purges old frames, cached detail views, and zone texts
+                3. Applies Standard, Sheet Size, and Projection Angle
+                4. Draws dynamic border, tick marks, and zone labels
+                5. Inserts Title Block and Projection Symbol
+                6. Links/syncs TB_* parameters and writes "SHEET X OF Y"
+                7. Writes the Revision Table
+              Note: Standard sheets that already match the selected size,
+              standard, angle, frame, and title block are smart-skipped and
+              only refreshed for text/sheet numbers/revisions. CUSTOM sheets
+              are always redrawn to match manual paper dimension changes.
+   - UPDATE : Refreshes TB_* parameters and syncs text boxes on the active
+              sheet without rebuilding the frame or title block.
+   - READ   : Reloads current TB_* parameters, projection angle, and revision
+              table from the active drawing into the form.
+   - LOAD   : Reloads dropdown lists from TB_DATA.ini.
+   - RESET  : Clears entered text/parameter fields (preserves Titleblock,
+              Standard, Sheet Size, and Revision fields).
+   - EXPORT : Exports the entire CATDrawing to PDF in EXPORT_PATH
+              (default: %USERPROFILE%\D-MANAGER\EXPORTS\).
+              File name is built from TB_PARTNAME - TB_PARTNO - TB_REV
+              (or the drawing filename if empty), auto-numbered to avoid
+              overwriting existing PDFs.
+   - LOGS   : Opens the log folder (%USERPROFILE%\D-MANAGER\LOGS\).
+   - INFO   : Opens the About/Info window (includes click-to-copy contact email
+              and Logs shortcut).
+   - CLOSE  : Closes the D-Manager window.
+
+
+4. REVISION TAB (REVISION TABLE MANAGER)
+--------------------------------------------------------------------------------
+D-Manager supports up to 10 sequential revisions stored in a drawing table named
+DM_REVISION_TABLE (placed dynamically above the title block on the right side).
+
+A. Revision Fields
+   - S.NO        : Sequential number 1 to 10
+   - REV         : Sequential code 00, A, B, C, D, E, F, G, H, I
+   - DATE        : Revision date text box (use TODAY button for dd/mm/yy)
+   - DESCRIPTION : Revision description (presets loaded from [REVDESC] in TB_DATA.ini)
+
+B. Revision Buttons
+   - TODAY  : Inserts today's date (dd/mm/yy) into the revision Date box.
+   - CREATE : Adds the next sequential revision (S.NO and REV must follow the
+              existing sequence), updates TB_REV / TB_REV#_* parameters, and
+              syncs the drawing.
+   - EDIT   : Loads the selected row from the revision list into the fields for
+              editing.
+   - UPDATE : Saves edited fields back to the selected row and updates the
+              drawing table. If no row is selected, force-syncs the current list
+              to the active sheet's revision table.
+   - DELETE : Deletes the latest (top) revision row to preserve sequence.
+              Check "Select All" and click DELETE to clear all revisions (asks
+              for confirmation).
+
+
+5. LOGGING & TROUBLESHOOTING
+--------------------------------------------------------------------------------
+- Daily logs are written to: %USERPROFILE%\D-MANAGER\LOGS\DrawingManager_yyyy-mm-dd.log
+- If a sheet fails during RUN or PDF export fails, check the status bar at the
+  bottom of the form and open the latest log via the LOGS button.
+- Ensure Background View is unlocked if revision table updates fail.
+- Ensure %USERPROFILE%\D-MANAGER\TEMPLATE DRAWING.CATDrawing exists before
+  clicking RUN.
+================================================================================
